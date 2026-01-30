@@ -1,1 +1,260 @@
 @import url('https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+/* ========== Variables CSS ========== */
+:root {
+    --primary-color: #007bff;
+    --primary-dark: #0056b3;
+    --success-color: #10b981;
+    --danger-color: #ef4444;
+    --bg-color: #f8fafc;
+    --text-color: #1e293b;
+    --text-light: #64748b;
+    --border-color: #e2e8f0;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+/* ========== Reset & Base ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: var(--text-color);
+}
+
+/* ========== Quiz Container ========== */
+.quiz-container {
+    background: white;
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    padding: 40px;
+    max-width: 700px;
+    width: 100%;
+    animation: slideIn 0.4s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========== Header & Progress ========== */
+.header {
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+#progress-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-light);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.progress-bar-bg {
+    width: 100%;
+    background: var(--border-color);
+    height: 35px;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color), var(--primary-dark));
+    width: 0%;
+    transition: width 0.4s ease;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    border-radius: 10px;
+    padding-right: 12px;
+    position: relative;
+}
+
+#progress-percent {
+    font-size: 13px;
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* ========== Question ========== */
+#question {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 30px;
+    line-height: 1.5;
+    letter-spacing: -0.3px;
+}
+
+/* ========== Answer Buttons Grid ========== */
+.btn-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    padding: 15px 18px;
+    cursor: pointer;
+    border: 2px solid var(--border-color);
+    background: white;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-color);
+    transition: var(--transition);
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:hover:not(:disabled) {
+    border-color: var(--primary-color);
+    background: #f0f7ff;
+    transform: translateX(4px);
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.2);
+}
+
+.btn:active:not(:disabled) {
+    transform: translateX(2px);
+}
+
+.btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.9;
+}
+
+/* ========== Button States ========== */
+.btn.correct {
+    background-color: var(--success-color);
+    border-color: var(--success-color);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.btn.correct::before {
+    content: '✓ ';
+    font-weight: bold;
+}
+
+.btn.wrong {
+    background-color: var(--danger-color);
+    border-color: var(--danger-color);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.btn.wrong::before {
+    content: '✗ ';
+    font-weight: bold;
+}
+
+/* ========== Next Button ========== */
+#next-btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+#next-btn:hover:not(.hide) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 123, 255, 0.4);
+}
+
+#next-btn:active:not(.hide) {
+    transform: translateY(0);
+}
+
+/* ========== Hide Utility ========== */
+.hide {
+    display: none !important;
+}
+
+/* ========== Responsive Design ========== */
+@media (max-width: 640px) {
+    body {
+        padding: 15px;
+    }
+
+    .quiz-container {
+        padding: 25px;
+    }
+
+    #question {
+        font-size: 18px;
+        margin-bottom: 25px;
+    }
+
+    .btn {
+        padding: 13px 15px;
+        font-size: 14px;
+    }
+
+    .progress-bar-bg {
+        height: 30px;
+    }
+
+    .progress-bar-fill {
+        padding-right: 10px;
+    }
+
+    #progress-percent {
+        font-size: 12px;
+    }
+
+    #next-btn {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .header {
+        margin-bottom: 25px;
+    }
+
+    .btn-grid {
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+}
