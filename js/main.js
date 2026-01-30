@@ -3,6 +3,8 @@ const answerButtonsElement = document.getElementById("answer-buttons");
 const nextButton = document.getElementById("next-btn");
 const progressText = document.getElementById("progress-text");
 const progressBar = document.getElementById("progress-bar");
+const progressPercent = document.getElementById("progress-percent");
+const body = document.body;
 
 import { preguntas } from "./array.js";
 
@@ -31,10 +33,16 @@ function showQuestion() {
     
     // 4. Actualizar Barra de Progreso
     // Cálculo: (pregunta actual / total) * 100
-    let progressPercent = ((currentQuestionIndex) / preguntas.length) * 100;
-    progressBar.style.width = progressPercent + "%";
+    let progressPercentValue = ((currentQuestionIndex) / preguntas.length) * 100;
+    progressBar.style.width = progressPercentValue + "%";
+    progressPercent.innerText = Math.round(progressPercentValue) + "%";
 
-    // 5. Crear los botones de respuesta
+    // 5. Cambiar imagen de fondo del body
+    if (currentQuestion.imagen) {
+        document.body.style.backgroundImage = `url('${currentQuestion.imagen}')`;
+    }
+
+    // 6. Crear los botones de respuesta
     currentQuestion.respuestas.forEach(respuesta => {
         const button = document.createElement("button");
         button.innerText = respuesta.texto;
@@ -101,9 +109,18 @@ function showScore() {
     } else {
         questionElement.innerText += " 👑 ¡Eres un GENIO del cine! Hollywood te llama. 🎬🚀💫";
     }
-    
+    // mostrar porcentage de acierto diciendodo "Has acertado un X%"
+
+    let percent = (score / preguntas.length) * 100;
+    progressBar.style.width = "100%";
+    progressPercent.innerText = Math.round(percent) + "% de acierto";
+
     nextButton.innerText = "Reiniciar";
     nextButton.classList.remove("hide");
+
+    nextButton.addEventListener("click", () => {
+        startQuiz();
+    });
 }
 
 // Evento para el botón siguiente
