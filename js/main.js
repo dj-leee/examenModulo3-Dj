@@ -85,6 +85,26 @@ function selectAnswer(e) {
     nextButton.classList.remove("hide");
 }
 
+function showScore() {
+    resetState();
+
+    questionElement.innerText = `Has respondido correctamente ${score} de ${preguntas.length} preguntas.`;
+
+    progressText.innerText = "Quiz Finalizado";
+    
+    if (score <= 5) {
+        questionElement.innerText += " 🍿 ¡Necesitas mejorar! Ve a ver más películas. 📽️";
+    } else if (score <= 10) {
+        questionElement.innerText += " 🎬 ¡Buen trabajo! Eres un cinéfilo en desarrollo. 🌟";
+    } else if (score <= 15) {
+        questionElement.innerText += " 🏆 ¡Excelente trabajo! ¡Casi eres Spielberg! 🎥✨";
+    } else {
+        questionElement.innerText += " 👑 ¡Eres un GENIO del cine! Hollywood te llama. 🎬🚀💫";
+    }
+    
+    nextButton.innerText = "Reiniciar";
+    nextButton.classList.remove("hide");
+}
 
 // Evento para el botón siguiente
 nextButton.addEventListener("click", () => {
@@ -93,7 +113,7 @@ nextButton.addEventListener("click", () => {
         showQuestion();
     } else {
         // Fin del examen
-        
+        showScore();
     }
 });
 
